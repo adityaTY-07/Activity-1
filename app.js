@@ -208,13 +208,20 @@ document.addEventListener('DOMContentLoaded', () => {
     async fetchJoke() {
       this.setLoading(true);
       try {
-        const response = await fetch('https://official-joke-api.appspot.com/random_joke');
+        // Switched from official-joke-api due to extreme rate limits (100 per 15 mins) causing 429 timeouts
+        const response = await fetch('https://v2.jokeapi.dev/joke/Any?type=twopart');
         if (!response.ok) throw new Error('Failed to fetch joke');
         const data = await response.json();
         
-        this.currentJoke = data;
-        this.elements.setup.textContent = data.setup;
-        this.elements.punchline.textContent = data.punchline;
+        // Map the payload to expected structure since the API format is slightly different
+        this.currentJoke = {
+          id: data.id,
+          setup: data.setup,
+          punchline: data.delivery
+        };
+        
+        this.elements.setup.textContent = this.currentJoke.setup;
+        this.elements.punchline.textContent = this.currentJoke.punchline;
         
         this.elements.body.classList.remove('hidden');
         this.elements.placeholder.classList.add('hidden');
