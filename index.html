@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="A beautiful and responsive playground for four different public APIs." />
+  <title>Public API Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="background-grid"></div>
+  <div class="background-blob blob-1"></div>
+  <div class="background-blob blob-2"></div>
+
+  <main class="app-container">
+    <header>
+      <h1><i class="fa-solid fa-code"></i> Public API Playground</h1>
+      <p>Explore Dog Images, Jokes, Random Users, and Todos</p>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-target="tab-dog"><i class="fa-solid fa-dog"></i> Dog API</button>
+      <button class="tab-btn" data-target="tab-joke"><i class="fa-solid fa-masks-theater"></i> Joke API</button>
+      <button class="tab-btn" data-target="tab-user"><i class="fa-solid fa-user-astronaut"></i> Random User</button>
+      <button class="tab-btn" data-target="tab-todo"><i class="fa-solid fa-list-check"></i> Random Todo</button>
+    </nav>
+
+    <!-- DOG TAB -->
+    <div class="tab-content active" id="tab-dog">
+      <div class="split-view">
+        <div class="generator-card glass-panel" id="dog-generator">
+          <h2>Get a Random Dog</h2>
+          <div class="content-container">
+            <div class="loading-spinner hidden" id="dog-loader"><i class="fa-solid fa-circle-notch fa-spin"></i></div>
+            <img id="dog-img" src="" alt="Random Dog" class="hidden result-img" />
+            <div class="placeholder" id="dog-placeholder"><i class="fa-regular fa-image"></i></div>
+            <p class="error-msg hidden" id="dog-error"></p>
+          </div>
+          <div class="action-buttons-4">
+            <button class="btn btn-primary" id="btn-generate-dog"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate</button>
+            <button class="btn btn-secondary" id="btn-copy-dog" disabled><i class="fa-regular fa-copy"></i> Copy Link</button>
+            <button class="btn btn-accent" id="btn-save-dog" disabled><i class="fa-solid fa-heart"></i> Save</button>
+            <button class="btn btn-primary" id="btn-toggle-dog"><i class="fa-solid fa-images"></i> Show Saved</button>
+          </div>
+        </div>
+        
+        <div class="saved-card glass-panel hidden-panel" id="dog-saved-panel">
+          <h2><i class="fa-solid fa-bookmark"></i> Saved Dogs</h2>
+          <div class="saved-list saved-grid" id="saved-dogs-list">
+            <p class="empty-msg">No dogs saved yet.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JOKE TAB -->
+    <div class="tab-content" id="tab-joke">
+      <div class="split-view">
+        <div class="generator-card glass-panel" id="joke-generator">
+          <h2>Random Joke</h2>
+          <div class="content-container">
+            <div class="loading-spinner hidden" id="joke-loader"><i class="fa-solid fa-circle-notch fa-spin"></i></div>
+            <div class="joke-content hidden" id="joke-body">
+              <p class="joke-setup" id="joke-setup"></p>
+              <p class="joke-punchline" id="joke-punchline"></p>
+            </div>
+            <div class="placeholder" id="joke-placeholder"><i class="fa-solid fa-face-laugh-squint"></i></div>
+            <p class="error-msg hidden" id="joke-error"></p>
+          </div>
+          <div class="action-buttons-4">
+            <button class="btn btn-primary" id="btn-generate-joke"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate</button>
+            <button class="btn btn-secondary" id="btn-copy-joke" disabled><i class="fa-regular fa-copy"></i> Copy</button>
+            <button class="btn btn-accent" id="btn-save-joke" disabled><i class="fa-solid fa-heart"></i> Save</button>
+            <button class="btn btn-primary" id="btn-toggle-joke"><i class="fa-solid fa-list"></i> Show Saved</button>
+          </div>
+        </div>
+
+        <div class="saved-card glass-panel hidden-panel" id="joke-saved-panel">
+          <h2><i class="fa-solid fa-bookmark"></i> Saved Jokes</h2>
+          <div class="saved-list" id="saved-jokes-list">
+            <p class="empty-msg">No jokes saved yet.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- USER TAB -->
+    <div class="tab-content" id="tab-user">
+      <div class="center-view">
+        <div class="generator-card glass-panel profile-card">
+          <h2>Random User Profile</h2>
+          <div class="content-container">
+            <div class="loading-spinner hidden" id="user-loader"><i class="fa-solid fa-circle-notch fa-spin"></i></div>
+            <div class="user-profile hidden" id="user-profile">
+              <img id="user-avatar" src="" alt="User Avatar" class="avatar-img"/>
+              <h3 id="user-name"></h3>
+              <div class="user-info-grid">
+                <p class="user-detail"><i class="fa-regular fa-envelope"></i> <span id="user-email"></span></p>
+                <p class="user-detail"><i class="fa-solid fa-map-location-dot"></i> <span id="user-location"></span></p>
+                <p class="user-detail"><i class="fa-solid fa-phone"></i> <span id="user-phone"></span></p>
+                <p class="user-detail"><i class="fa-solid fa-cake-candles"></i> <span id="user-dob"></span></p>
+              </div>
+            </div>
+            <div class="placeholder" id="user-placeholder"><i class="fa-solid fa-id-card"></i></div>
+            <p class="error-msg hidden" id="user-error"></p>
+          </div>
+          <div class="action-buttons single-btn">
+            <button class="btn btn-primary" id="btn-generate-user"><i class="fa-solid fa-user-plus"></i> Fetch Someone</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TODO TAB -->
+    <div class="tab-content" id="tab-todo">
+      <div class="split-view">
+        <div class="generator-card glass-panel" id="todo-generator">
+          <h2>Task for <span id="todo-dynamic-username" style="color:var(--accent);">User</span></h2>
+          <div class="content-container">
+            <div class="loading-spinner hidden" id="todo-loader"><i class="fa-solid fa-circle-notch fa-spin"></i></div>
+            <div class="todo-content hidden" id="todo-body">
+              <div class="todo-status-icon" id="todo-icon"></div>
+              <h3 id="todo-title"></h3>
+              <div class="todo-meta">
+                <span class="badge">Todo ID: <span id="todo-id"></span></span>
+                <span class="badge user-badge">API ID: <span id="todo-userid"></span></span>
+              </div>
+            </div>
+            <div class="placeholder" id="todo-placeholder"><i class="fa-solid fa-clipboard-check"></i></div>
+            <p class="error-msg hidden" id="todo-error"></p>
+          </div>
+          <div class="action-buttons">
+             <button class="btn btn-primary" id="btn-generate-todo"><i class="fa-solid fa-dice"></i> Fetch Task</button>
+             <button class="btn btn-accent" id="btn-save-todo" disabled><i class="fa-solid fa-heart"></i> Save Task</button>
+             <button class="btn btn-primary" id="btn-toggle-todo"><i class="fa-solid fa-list"></i> Show Saved</button>
+          </div>
+        </div>
+
+        <div class="saved-card glass-panel hidden-panel" id="todo-saved-panel">
+          <h2><i class="fa-solid fa-bookmark"></i> Saved Tasks</h2>
+          <div class="saved-list" id="saved-todos-list">
+            <p class="empty-msg">No tasks saved yet.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast hidden">Action successful!</div>
+  <script src="app.js"></script>
+</body>
+</html>
